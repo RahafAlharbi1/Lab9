@@ -2,7 +2,7 @@ from django.http import HttpResponse
 
 from django.shortcuts import render
 
-
+from .models import Book
 def index2(request, val1=0):
     return HttpResponse("value1 = " + str(val1))
 
@@ -60,3 +60,40 @@ def search(request):
         return render(request, 'bookmodule/bookList.html', {'books': newBooks})
 
     return render(request, 'bookmodule/search.html')
+def insert_books(request):
+
+    mybook = Book(
+        title='Continuous Delivery',
+        author='J.Humble and D. Farley',
+        price=120.00,
+        edition=3
+    )
+    mybook.save()
+
+    mybook = Book(
+        title='Reversing: Secrets of Reverse Engineer',
+        author='E. Eilam',
+        price=97.00,
+        edition=2
+    )
+    mybook.save()
+
+    mybook = Book(
+        title='The Hundred-Page Machine Learning Book',
+        author='Andriy Burkov',
+        price=100.00,
+        edition=4
+    )
+    mybook.save()
+
+    return HttpResponse("Data inserted successfully") 
+def simple_query(request):
+    mybooks = Book.objects.filter(title__icontains='and')
+    return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+
+def complex_query(request):
+    mybooks = Book.objects.filter(author__isnull=False).filter(title__icontains='and').filter(edition__gte=2).exclude(price__lte=100)[:10]
+    if len(mybooks) >= 1:
+        return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+    else:
+        return render(request, 'bookmodule/index.html')

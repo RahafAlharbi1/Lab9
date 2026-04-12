@@ -5,7 +5,7 @@
 {% block content %}
 <h2>Books List</h2>
 
-<ul>
+<!-- <ul>
     {% for book in books %}
         <li>
             ID: {{ book.id }} |
@@ -13,5 +13,9 @@
             Author: {{ book.author }}
         </li>
     {% endfor %}
-</ul>
+</ul> -->
+{% for obj in books %}
+    ID: {{obj.id}}, Title: {{obj.title}}
+    <hr>
+{% endfor %}
 {% endblock content %}
