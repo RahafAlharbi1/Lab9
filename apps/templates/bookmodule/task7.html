@@ -1,0 +1,7 @@
+<h1>Number of Students in Each City</h1>
+
+{% for item in data %}
+    City: {{ item.address__city }} <br>
+    Number of Students: {{ item.total_students }}
+    <hr>
+{% endfor %}

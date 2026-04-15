@@ -15,7 +15,12 @@
     {% endfor %}
 </ul> -->
 {% for obj in books %}
-    ID: {{obj.id}}, Title: {{obj.title}}
+    <!-- ID: {{obj.id}}, Title: {{obj.title}} -->
+    ID: {{ obj.id }} <br>
+    Title: {{ obj.title }} <br>
+    Author: {{ obj.author }} <br>
+    Price: {{ obj.price }} <br>
+    Edition: {{ obj.edition }}
     <hr>
 {% endfor %}
 {% endblock content %}
