@@ -4,7 +4,8 @@ from django.shortcuts import render
 from django.db.models import Q
 from django.db.models import Count, Sum, Avg, Max, Min
 from .models import Student
-
+from .models import Book
+from .models import Publisher
 
 from .models import Book
 def index2(request, val1=0):
@@ -134,3 +135,59 @@ def lab8_task5(request):
 def lab8_task7(request):
     data = Student.objects.values('address__city').annotate(total_students=Count('id'))
     return render(request, 'bookmodule/task7.html', {'data': data})
+
+def lab9_task1(request):
+    books = Book.objects.all()
+
+    total_quantity = 0
+    for book in books:
+        total_quantity += book.quantity
+
+    for book in books:
+        if total_quantity > 0:
+            book.availability_percentage = round((book.quantity / total_quantity) * 100, 2)
+        else:
+            book.availability_percentage = 0
+
+    return render(request, 'bookmodule/lab9_task1.html', {'books': books})
+
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(
+        total_stock=Sum('book__quantity')
+    )
+
+    return render(request, 'bookmodule/lab9_task2.html', {'publishers': publishers})
+
+def lab9_task3(request):
+    publishers = Publisher.objects.annotate(
+        oldest_book=Min('book__pubdate')
+    )
+
+    return render(request, 'bookmodule/lab9_task3.html', {'publishers': publishers})
+
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(
+        avg_price=Avg('book__price'),
+        min_price=Min('book__price'),
+        max_price=Max('book__price')
+    )
+
+    return render(request, 'bookmodule/lab9_task4.html', {'publishers': publishers})
+
+def lab9_task5(request):
+    publishers = Publisher.objects.annotate(
+        highly_rated_books=Count('book', filter=Q(book__rating__gte=7)),
+        total_quantity=Sum('book__quantity')
+    )
+
+    return render(request, 'bookmodule/lab9_task5.html', {'publishers': publishers})
+
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(
+        filtered_books_count=Count(
+            'book',
+            filter=Q(book__price__gt=50, book__quantity__lt=5, book__quantity__gte=1)
+        )
+    )
+
+    return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
